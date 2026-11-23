@@ -9,7 +9,7 @@ class ShareDriver implements IShareDriver {
   Future<bool> shareFiles(List<File> files, {String? description}) async {
     try {
       final List<XFile> paths = files.map((file) => XFile(file.path)).toList();
-      final ShareResult result = await Share.shareXFiles(paths, text: description);
+      final ShareResult result = await SharePlus.instance.share(ShareParams(files: paths, text: description));
 
       return result.status == ShareResultStatus.success;
     } catch (_) {
@@ -20,7 +20,7 @@ class ShareDriver implements IShareDriver {
   @override
   Future<bool> shareText(String text) async {
     try {
-      final ShareResult result = await Share.shareWithResult(text);
+      final ShareResult result = await SharePlus.instance.share(ShareParams(text: text));
 
       return result.status == ShareResultStatus.success;
     } catch (_) {

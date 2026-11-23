@@ -6,15 +6,14 @@ import 'package:finan_master_app/shared/infra/drivers/file_picker/i_file_picker_
 class FilePickerDriver implements IFilePickerDriver {
   @override
   Future<File?> pickFile({required List<String>? allowedExtensions}) async {
-    final FilePickerResult? filePicker = await FilePicker.platform.pickFiles(
-      lockParentWindow: true,
-      allowMultiple: false,
+    final PlatformFile? file = await FilePicker.pickFile(
       allowedExtensions: Platform.isWindows ? allowedExtensions : null,
       type: Platform.isWindows ? FileType.custom : FileType.any,
+      windowsOptions: const WindowsOptions(lockParentWindow: true),
     );
 
-    if (filePicker == null) return null;
+    if (file == null) return null;
 
-    return File(filePicker.files.single.path!);
+    return File(file.path!);
   }
 }
