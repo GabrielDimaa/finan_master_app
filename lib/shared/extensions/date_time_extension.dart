@@ -52,11 +52,13 @@ extension DateTimeExtension on DateTime {
     return DateFormat('d MMM', AppLocale().locale.languageCode).format(this).replaceAll('.', '').toUpperCase();
   }
 
-  String formatMMM() => DateFormat.MMM(AppLocale().locale.languageCode).format(this).replaceAll('.', '').capitalizeFirstLetter();
+  String MMM() => DateFormat.MMM(AppLocale().locale.languageCode).format(this).replaceAll('.', '').capitalizeFirstLetter();
 
-  String formatMMMM() => DateFormat.MMMM(AppLocale().locale.languageCode).format(this);
+  String MMMM() => DateFormat.MMMM(AppLocale().locale.languageCode).format(this);
 
-  String formatYMMMM() => DateFormat.yMMMM(AppLocale().locale.languageCode).format(this);
+  String YMMMM() => DateFormat.yMMMM(AppLocale().locale.languageCode).format(this);
+
+  String yM() => DateFormat.yM(AppLocale().locale.languageCode).format(this);
 
   bool isSameDay(DateTime date) => date.year == year && date.month == month && date.day == day;
 }

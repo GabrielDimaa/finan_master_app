@@ -30,6 +30,9 @@ import 'package:finan_master_app/features/first_steps/presentation/ui/first_step
 import 'package:finan_master_app/features/home/presentation/ui/home_page.dart';
 import 'package:finan_master_app/features/introduction/presentation/ui/introduction_page.dart';
 import 'package:finan_master_app/features/reports/presentation/ui/report_categories_page.dart';
+import 'package:finan_master_app/features/reports/presentation/ui/report_net_worth_page.dart';
+import 'package:finan_master_app/features/reports/presentation/ui/report_net_worth_chart_page.dart';
+import 'package:finan_master_app/features/reports/domain/entities/report_net_worth_entity.dart';
 import 'package:finan_master_app/features/reports/presentation/ui/reports_page.dart';
 import 'package:finan_master_app/features/splash/presentation/ui/splash_page.dart';
 import 'package:finan_master_app/features/transactions/domain/entities/expense_entity.dart';
@@ -187,6 +190,18 @@ sealed class AppRouter {
           name: ReportCategoriesPage.route,
           path: '/${ReportCategoriesPage.route}',
           builder: (_, __) => const ReportCategoriesPage(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          name: ReportNetWorthPage.route,
+          path: '/${ReportNetWorthPage.route}',
+          builder: (_, __) => const ReportNetWorthPage(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          name: ReportNetWorthChartLandscapePage.route,
+          path: '/${ReportNetWorthChartLandscapePage.route}',
+          builder: (_, GoRouterState state) => ReportNetWorthChartLandscapePage(report: state.extra as ReportNetWorthEntity),
         ),
         GoRoute(
           parentNavigatorKey: _rootNavigatorKey,

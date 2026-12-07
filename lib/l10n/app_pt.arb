@@ -9,6 +9,7 @@
   "accounts": "Contas",
   "addCreditCard": "Adicionar cartão de crédito",
   "allFilter": "Todas",
+  "allPeriod": "Tudo",
   "alreadyHaveAccount": "Já tem uma conta?",
   "amount": "Valor",
   "amountOutstanding": "Falta pagar",
@@ -20,6 +21,8 @@
   "backupSubtitleExplication": "Realizar backups é essencial para manter seus dados protegidos contra imprevistos.",
   "backupTitleExplication": "Preserve suas informações importantes!",
   "balanceReadjustment": "Reajuste de saldo",
+  "balanceZeroAtCurrentPace": "No ritmo atual, seu saldo zera em {date}.",
+  "bestMonth": "Melhor mês",
   "bill": "Fatura",
   "billAlreadyPaid": "Fatura já paga.",
   "billClosedInDateTransaction": "A fatura já está fechada nesta data da transação.",
@@ -83,6 +86,8 @@
   "createTransactionConfirmation": "Criar transação de reajuste?",
   "creditCardNotFound": "Cartão de crédito não encontrado.",
   "creditCardBillNotFound": "Fatura do cartão de crédito não encontrada.",
+  "currentMonthPartial": "Mês atual (parcial)",
+  "currentNetWorth": "Patrimônio atual",
   "date": "Data",
   "delete": "Excluir",
   "deleteAccount": "Excluir conta",
@@ -110,6 +115,8 @@
   "emailInUse": "Email já está em uso.",
   "emailNotVerified": "Email não verificado.",
   "errorStartDateAfterEndDate": "A data inicial deve ser anterior a data final.",
+  "evolution": "Evolução",
+  "expandChart": "Expandir gráfico",
   "expense": "Despesa",
   "expenses": "Despesas",
   "failedToAuthenticate": "Falha ao autenticar.",
@@ -125,6 +132,7 @@
   "greaterThan": "O valor deve ser maior que",
   "greaterThanZero": "O valor deve ser maior que zero.",
   "hidePassword": "Ocultar senha",
+  "history": "Histórico",
   "home": "Início",
   "icon": "Ícone",
   "income": "Receita",
@@ -134,6 +142,8 @@
   "incorrectPassword": "Senha incorreta.",
   "initialAccountBalance": "Saldo inicial da conta",
   "initialAmount": "Valor inicial",
+  "insufficientDataToProject": "Ainda não há dados suficientes para projetar. Continue registrando por pelo menos 3 meses completos.",
+  "inThePeriod": "no período",
   "introduction1Title": "Controle suas finanças em um só lugar",
   "introduction1subtitle": "Acompanhe suas despesas e receitas, e tenha uma visão geral de suas finanças.",
   "introduction2Title": "Simplifique suas transações",
@@ -153,17 +163,31 @@
   "loginWithGoogle": "Entrar com o Google",
   "markAsPaid": "Marcar como pago",
   "markAsReceived": "Marcar como recebido",
+  "medianLastMonths": "Mediana dos últimos {months} meses: {amount}/mês.",
   "menu": "Menu",
+  "monthByMonth": "Mês a mês",
+  "monthlyAverage": "Média mensal",
   "moreDetails": "Mais detalhes",
   "moreOptions": "Mais opções",
   "monthlyBalanceCumulative": "Saldo mensal acumulado",
   "monthlyBalance": "Balanço mensal",
   "monthlyExpense": "Despesa mensal",
   "monthlyIncome": "Receita mensal",
+  "netWorthEndOfMonth": "Patrimônio no fim do mês",
+  "netWorthEvolution": "Evolução patrimonial",
   "newCategory": "Nova categoria",
   "newAccount": "Nova conta",
   "newCreditCard": "Novo cartão de crédito",
   "next": "Próximo",
+  "nMonths": "{count, plural, =1{1 mês} other{{count} meses}}",
+  "@nMonths": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
   "noAccountsRegistered": "Nenhuma conta cadastrada.",
   "noCategoryRegistered": "Nenhuma categoria cadastrada.",
   "noCreditCardRegistered": "Nenhum cartão de crédito cadastrado.",
@@ -180,6 +204,15 @@
   "notPossibleToPayBill": "O pagamento dessa fatura não pode ser realizado.",
   "nSelected": "{count, plural, =1{1 selecionado} other{{count} selecionados}}",
   "@nSelected": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "nYears": "{count, plural, =1{1 ano} other{{count} anos}}",
+  "@nYears": {
     "placeholders": {
       "count": {
         "type": "num",
@@ -204,6 +237,9 @@
   "period": "Período",
   "prepay": "Pagar antecipado",
   "previous": "Anterior",
+  "projection": "Projeção",
+  "projectionAtCurrentPace": "No ritmo atual, você terá {amount} em {date}.",
+  "projectionInMonths": "Projeção em {months} meses",
   "readjustBalance": "Reajustar saldo",
   "readjustmentTransaction": "Transação de reajuste",
   "receivable": "A receber",
@@ -222,6 +258,7 @@
   "resultNotFound": "Nenhum resultado foi encontrado.",
   "requiredField": "Campo obrigatório.",
   "save": "Salvar",
+  "scenarios": "Cenários",
   "search": "Pesquisar",
   "seconds": "{count, plural, =1{1 segundo} other{{count} segundos}}",
   "@nSeconds": {
@@ -299,5 +336,6 @@
   "value": "Valor",
   "viewAll": "Ver tudo",
   "wallet": "Carteira",
+  "worstMonth": "Pior mês",
   "yesterday": "Ontem"
 }

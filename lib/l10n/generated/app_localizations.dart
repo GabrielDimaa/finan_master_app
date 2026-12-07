@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'All'**
   String get allFilter;
 
+  /// No description provided for @allPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allPeriod;
+
   /// No description provided for @alreadyHaveAccount.
   ///
   /// In en, this message translates to:
@@ -223,6 +229,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Balance readjustment'**
   String get balanceReadjustment;
+
+  /// No description provided for @balanceZeroAtCurrentPace.
+  ///
+  /// In en, this message translates to:
+  /// **'At the current pace, your balance will reach zero in {date}.'**
+  String balanceZeroAtCurrentPace(Object date);
+
+  /// No description provided for @bestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month'**
+  String get bestMonth;
 
   /// No description provided for @bill.
   ///
@@ -602,6 +620,18 @@ abstract class AppLocalizations {
   /// **'Credit card bill not found.'**
   String get creditCardBillNotFound;
 
+  /// No description provided for @currentMonthPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Current month (partial)'**
+  String get currentMonthPartial;
+
+  /// No description provided for @currentNetWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Current net worth'**
+  String get currentNetWorth;
+
   /// No description provided for @date.
   ///
   /// In en, this message translates to:
@@ -764,6 +794,18 @@ abstract class AppLocalizations {
   /// **'The start date cannot be after the end date.'**
   String get errorStartDateAfterEndDate;
 
+  /// No description provided for @evolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolution'**
+  String get evolution;
+
+  /// No description provided for @expandChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand chart'**
+  String get expandChart;
+
   /// No description provided for @expense.
   ///
   /// In en, this message translates to:
@@ -854,6 +896,12 @@ abstract class AppLocalizations {
   /// **'Hide password'**
   String get hidePassword;
 
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -907,6 +955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Initial amount'**
   String get initialAmount;
+
+  /// No description provided for @insufficientDataToProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data to project yet. Keep recording for at least 3 full months.'**
+  String get insufficientDataToProject;
+
+  /// No description provided for @inThePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'in the period'**
+  String get inThePeriod;
 
   /// No description provided for @introduction1Title.
   ///
@@ -1022,11 +1082,29 @@ abstract class AppLocalizations {
   /// **'Mark as received'**
   String get markAsReceived;
 
+  /// No description provided for @medianLastMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Median of the last {months} months: {amount}/month.'**
+  String medianLastMonths(Object amount, Object months);
+
   /// No description provided for @menu.
   ///
   /// In en, this message translates to:
   /// **'Menu'**
   String get menu;
+
+  /// No description provided for @monthByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month by month'**
+  String get monthByMonth;
+
+  /// No description provided for @monthlyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average'**
+  String get monthlyAverage;
 
   /// No description provided for @moreDetails.
   ///
@@ -1064,6 +1142,18 @@ abstract class AppLocalizations {
   /// **'Monthly income'**
   String get monthlyIncome;
 
+  /// No description provided for @netWorthEndOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth at month end'**
+  String get netWorthEndOfMonth;
+
+  /// No description provided for @netWorthEvolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth evolution'**
+  String get netWorthEvolution;
+
   /// No description provided for @newCategory.
   ///
   /// In en, this message translates to:
@@ -1087,6 +1177,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
+
+  /// No description provided for @nMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String nMonths(num count);
 
   /// No description provided for @noAccountsRegistered.
   ///
@@ -1177,6 +1273,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, other{{count} selected}}'**
   String nSelected(num count);
+
+  /// No description provided for @nYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String nYears(num count);
 
   /// No description provided for @observation.
   ///
@@ -1279,6 +1381,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous'**
   String get previous;
+
+  /// No description provided for @projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection'**
+  String get projection;
+
+  /// No description provided for @projectionAtCurrentPace.
+  ///
+  /// In en, this message translates to:
+  /// **'At the current pace, you will have {amount} in {date}.'**
+  String projectionAtCurrentPace(Object amount, Object date);
+
+  /// No description provided for @projectionInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection in {months} months'**
+  String projectionInMonths(Object months);
 
   /// No description provided for @readjustBalance.
   ///
@@ -1387,6 +1507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @scenarios.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios'**
+  String get scenarios;
 
   /// No description provided for @search.
   ///
@@ -1801,6 +1927,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wallet'**
   String get wallet;
+
+  /// No description provided for @worstMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Worst month'**
+  String get worstMonth;
 
   /// No description provided for @yesterday.
   ///

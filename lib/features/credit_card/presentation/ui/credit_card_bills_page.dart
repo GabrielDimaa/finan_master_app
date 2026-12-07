@@ -213,7 +213,7 @@ class _ListState extends State<_List> with ThemeContext {
               Text(bill.status.description, style: textTheme.bodyLarge),
             ],
           ),
-          subtitle: Text(bill.billClosingDate.formatYMMMM().capitalizeFirstLetter()),
+          subtitle: Text(bill.billClosingDate.YMMMM().capitalizeFirstLetter()),
           trailing: Text(bill.totalSpent.money, style: textTheme.titleMedium),
           onTap: () => goBillDetails(bill),
         );

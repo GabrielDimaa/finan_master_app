@@ -4,8 +4,8 @@ import 'package:finan_master_app/features/config/domain/use_cases/i_config_find.
 import 'package:finan_master_app/features/config/domain/use_cases/i_config_save.dart';
 import 'package:finan_master_app/features/credit_card/domain/entities/credit_card_with_bill_entity.dart';
 import 'package:finan_master_app/features/credit_card/domain/use_cases/i_credit_card_find.dart';
-import 'package:finan_master_app/features/home/domain/entities/home_monthly_balance_entity.dart';
-import 'package:finan_master_app/features/home/domain/use_cases/i_home_monthly_balance.dart';
+import 'package:finan_master_app/features/reports/domain/entities/report_monthly_balance_entity.dart';
+import 'package:finan_master_app/features/reports/domain/use_cases/i_report_monthly_balance_find.dart';
 import 'package:finan_master_app/features/transactions/domain/entities/expense_entity.dart';
 import 'package:finan_master_app/features/transactions/domain/entities/i_transaction_entity.dart';
 import 'package:finan_master_app/features/transactions/domain/entities/income_entity.dart';
@@ -23,13 +23,13 @@ class HomeViewModel extends ChangeNotifier {
   final IAccountFind _accountFind;
   final ICreditCardFind _creditCardFind;
   final ITransactionFind _transactionFind;
-  final IHomeMonthlyBalance _monthlyBalance;
+  final IReportMonthlyBalanceFind _monthlyBalanceFind;
   final IConfigFind _configFind;
   final IConfigSave _configSave;
 
   late final Command0<double> loadAccountsBalance;
   late final Command0<List<CreditCardWithBillEntity>> loadBillsCreditCard;
-  late final Command0<List<HomeMonthlyBalanceEntity>> loadMonthlyBalance;
+  late final Command0<List<ReportMonthlyBalanceEntity>> loadMonthlyBalance;
   late final Command0<ResultMonthlyTransaction> loadMonthlyTransaction;
   late final Command0<ResultTransactionsUnpaidUnreceived> loadTransactionsUnpaidUnreceived;
 
@@ -37,13 +37,13 @@ class HomeViewModel extends ChangeNotifier {
     required IAccountFind accountFind,
     required ICreditCardFind creditCardFind,
     required ITransactionFind transactionFind,
-    required IHomeMonthlyBalance monthlyBalance,
+    required IReportMonthlyBalanceFind monthlyBalanceFind,
     required IConfigFind configFind,
     required IConfigSave configSave,
   })  : _accountFind = accountFind,
         _creditCardFind = creditCardFind,
         _transactionFind = transactionFind,
-        _monthlyBalance = monthlyBalance,
+        _monthlyBalanceFind = monthlyBalanceFind,
         _configFind = configFind,
         _configSave = configSave {
     loadAccountsBalance = Command0(_accountFind.findAccountsBalance);
@@ -80,27 +80,13 @@ class HomeViewModel extends ChangeNotifier {
     ]);
   }
 
-  Future<List<HomeMonthlyBalanceEntity>> _loadMonthlyBalance() async {
+  Future<List<ReportMonthlyBalanceEntity>> _loadMonthlyBalance() async {
     final DateTime now = DateTime.now();
     final DateTime startMonth = now.subtractMonths(5).getInitialMonth();
     final DateTime endMonth = now.getFinalMonth();
 
-    final List<HomeMonthlyBalanceEntity> results = await _monthlyBalance.findMonthlyBalances(startDate: startMonth, endDate: endMonth);
-
-    List<HomeMonthlyBalanceEntity> monthlyBalances = [];
-
-    for (int i = 0; i < 6; i++) {
-      final DateTime date = i == 0 ? now : now.subtractMonths(i);
-
-      monthlyBalances.add(
-        results.firstWhere(
-          (e) => e.date.year == date.year && e.date.month == date.month,
-          orElse: () => HomeMonthlyBalanceEntity(date: date.getInitialMonth(), balance: 0),
-        ),
-      );
-    }
-
-    return monthlyBalances.reversed.toList();
+    // O caso de uso já devolve os 6 meses em ordem, com os meses sem lançamentos zerados.
+    return await _monthlyBalanceFind.findMonthlyBalances(startDate: startMonth, endDate: endMonth);
   }
 
   Future<ResultMonthlyTransaction> _loadMonthlyTransaction() async {
