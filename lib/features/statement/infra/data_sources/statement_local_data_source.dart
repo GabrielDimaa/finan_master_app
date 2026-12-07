@@ -92,12 +92,20 @@ class StatementLocalDataSource extends LocalDataSource<StatementModel> implement
       const String sql = '''
         SELECT
           STRFTIME('%Y-%m-01', date) AS month,
-          ROUND(SUM(amount), 2) AS monthly_sum
+          ROUND(SUM(amount), 2) AS monthly_sum,
+          ROUND(SUM(
+            CASE 
+              WHEN id_expense IS NULL AND id_income IS NULL AND id_transfer IS NULL 
+                THEN 0 
+              ELSE amount 
+            END
+          ), 2) AS monthly_movements_sum
         FROM $statementsTableName
         WHERE
           date BETWEEN ? AND ? AND
           ${Model.deletedAtColumnName} IS NULL
-        GROUP BY month;
+        GROUP BY month
+        ORDER BY month;
       ''';
 
       return await databaseLocal.raw(sql, DatabaseOperation.select, [startDate.toIso8601String(), endDate.toIso8601String()]);

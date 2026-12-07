@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:finan_master_app/features/home/domain/entities/home_monthly_balance_entity.dart';
+import 'package:finan_master_app/features/reports/domain/entities/report_monthly_balance_entity.dart';
 import 'package:finan_master_app/features/home/presentation/view_models/home_view_model.dart';
 import 'package:finan_master_app/shared/extensions/date_time_extension.dart';
 import 'package:finan_master_app/shared/extensions/double_extension.dart';
@@ -60,7 +60,7 @@ class _HomeCardMonthlyBalanceState extends State<HomeCardMonthlyBalance> with Th
                   return const Center(child: SizedBox(height: 30, width: 30, child: CircularProgressIndicator()));
                 }
 
-                final List<HomeMonthlyBalanceEntity> monthlyBalances = widget.viewModel.loadMonthlyBalance.result ?? widget.viewModel.loadMonthlyBalance.previous?.result ?? [];
+                final List<ReportMonthlyBalanceEntity> monthlyBalances = widget.viewModel.loadMonthlyBalance.result ?? widget.viewModel.loadMonthlyBalance.previous?.result ?? [];
 
                 return Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -97,7 +97,7 @@ class _HomeCardMonthlyBalanceState extends State<HomeCardMonthlyBalance> with Th
                             getTitlesWidget: (double value, TitleMeta meta) => SideTitleWidget(
                               axisSide: meta.axisSide,
                               space: 8,
-                              child: Text(monthlyBalances[value.toInt()].date.formatMMM(), style: textTheme.bodySmall),
+                              child: Text(monthlyBalances[value.toInt()].date.MMM(), style: textTheme.bodySmall),
                             ),
                           ),
                         ),
@@ -109,9 +109,9 @@ class _HomeCardMonthlyBalanceState extends State<HomeCardMonthlyBalance> with Th
                           getTooltipColor: (_) => colorScheme.outlineVariant,
                           tooltipHorizontalAlignment: FLHorizontalAlignment.center,
                           getTooltipItem: (BarChartGroupData group, int groupIndex, BarChartRodData rod, int? rodIndex) {
-                            final HomeMonthlyBalanceEntity monthlyBalance = monthlyBalances[group.x];
+                            final ReportMonthlyBalanceEntity monthlyBalance = monthlyBalances[group.x];
                             return BarTooltipItem(
-                              '${monthlyBalance.date.formatMMMM().capitalizeFirstLetter()}\n',
+                              '${monthlyBalance.date.MMMM().capitalizeFirstLetter()}\n',
                               textTheme.labelMedium!,
                               children: [
                                 TextSpan(
@@ -145,7 +145,7 @@ class _HomeCardMonthlyBalanceState extends State<HomeCardMonthlyBalance> with Th
     });
   }
 
-  List<BarChartGroupData> barGroups(List<HomeMonthlyBalanceEntity> monthlyBalances) {
+  List<BarChartGroupData> barGroups(List<ReportMonthlyBalanceEntity> monthlyBalances) {
     return monthlyBalances.map((e) {
           final int index = monthlyBalances.indexOf(e);
 

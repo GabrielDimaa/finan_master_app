@@ -1,4 +1,5 @@
 import 'package:finan_master_app/features/reports/presentation/ui/report_categories_page.dart';
+import 'package:finan_master_app/features/reports/presentation/ui/report_net_worth_page.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/navigation/nav_drawer.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,12 @@ class _ReportsPageState extends State<ReportsPage> with ThemeContext {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: categories,
               ),
+              const Divider(),
+              ListTile(
+                title: Text(strings.netWorthEvolution),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: netWorth,
+              ),
             ],
           ),
         ),
@@ -48,4 +55,6 @@ class _ReportsPageState extends State<ReportsPage> with ThemeContext {
   }
 
   Future<void> categories() => context.pushNamed(ReportCategoriesPage.route);
+
+  Future<void> netWorth() => context.pushNamed(ReportNetWorthPage.route);
 }

@@ -41,6 +41,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get allFilter => 'Todas';
 
   @override
+  String get allPeriod => 'Tudo';
+
+  @override
   String get alreadyHaveAccount => 'Já tem uma conta?';
 
   @override
@@ -73,6 +76,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get balanceReadjustment => 'Reajuste de saldo';
+
+  @override
+  String balanceZeroAtCurrentPace(Object date) {
+    return 'No ritmo atual, seu saldo zera em $date.';
+  }
+
+  @override
+  String get bestMonth => 'Melhor mês';
 
   @override
   String get bill => 'Fatura';
@@ -271,6 +282,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Fatura do cartão de crédito não encontrada.';
 
   @override
+  String get currentMonthPartial => 'Mês atual (parcial)';
+
+  @override
+  String get currentNetWorth => 'Patrimônio atual';
+
+  @override
   String get date => 'Data';
 
   @override
@@ -360,6 +377,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'A data inicial deve ser anterior a data final.';
 
   @override
+  String get evolution => 'Evolução';
+
+  @override
+  String get expandChart => 'Expandir gráfico';
+
+  @override
   String get expense => 'Despesa';
 
   @override
@@ -405,6 +428,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hidePassword => 'Ocultar senha';
 
   @override
+  String get history => 'Histórico';
+
+  @override
   String get home => 'Início';
 
   @override
@@ -431,6 +457,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get initialAmount => 'Valor inicial';
+
+  @override
+  String get insufficientDataToProject =>
+      'Ainda não há dados suficientes para projetar. Continue registrando por pelo menos 3 meses completos.';
+
+  @override
+  String get inThePeriod => 'no período';
 
   @override
   String get introduction1Title => 'Controle suas finanças em um só lugar';
@@ -493,7 +526,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get markAsReceived => 'Marcar como recebido';
 
   @override
+  String medianLastMonths(Object amount, Object months) {
+    return 'Mediana dos últimos $months meses: $amount/mês.';
+  }
+
+  @override
   String get menu => 'Menu';
+
+  @override
+  String get monthByMonth => 'Mês a mês';
+
+  @override
+  String get monthlyAverage => 'Média mensal';
 
   @override
   String get moreDetails => 'Mais detalhes';
@@ -514,6 +558,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monthlyIncome => 'Receita mensal';
 
   @override
+  String get netWorthEndOfMonth => 'Patrimônio no fim do mês';
+
+  @override
+  String get netWorthEvolution => 'Evolução patrimonial';
+
+  @override
   String get newCategory => 'Nova categoria';
 
   @override
@@ -524,6 +574,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get next => 'Próximo';
+
+  @override
+  String nMonths(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString meses',
+      one: '1 mês',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get noAccountsRegistered => 'Nenhuma conta cadastrada.';
@@ -589,6 +655,22 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String nYears(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString anos',
+      one: '1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get observation => 'Observação';
 
   @override
@@ -640,6 +722,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get previous => 'Anterior';
+
+  @override
+  String get projection => 'Projeção';
+
+  @override
+  String projectionAtCurrentPace(Object amount, Object date) {
+    return 'No ritmo atual, você terá $amount em $date.';
+  }
+
+  @override
+  String projectionInMonths(Object months) {
+    return 'Projeção em $months meses';
+  }
 
   @override
   String get readjustBalance => 'Reajustar saldo';
@@ -697,6 +792,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get save => 'Salvar';
+
+  @override
+  String get scenarios => 'Cenários';
 
   @override
   String get search => 'Pesquisar';
@@ -916,6 +1014,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get wallet => 'Carteira';
+
+  @override
+  String get worstMonth => 'Pior mês';
 
   @override
   String get yesterday => 'Ontem';

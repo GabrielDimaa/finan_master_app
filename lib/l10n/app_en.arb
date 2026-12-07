@@ -9,6 +9,7 @@
   "accounts": "Accounts",
   "addCreditCard": "Add credit card",
   "allFilter": "All",
+  "allPeriod": "All",
   "alreadyHaveAccount": "Already have an account?",
   "amount": "Amount",
   "amountOutstanding": "Amount outstanding",
@@ -20,6 +21,8 @@
   "backupSubtitleExplication": "Making backups is essential to keep your data protected against unexpected events.",
   "backupTitleExplication": "Preserve your important information!",
   "balanceReadjustment": "Balance readjustment",
+  "balanceZeroAtCurrentPace": "At the current pace, your balance will reach zero in {date}.",
+  "bestMonth": "Best month",
   "bill": "Bill",
   "billAlreadyPaid": "Bill already paid.",
   "billClosedInDateTransaction": "The bill is already closed on this transaction date.",
@@ -83,6 +86,8 @@
   "createTransactionConfirmation": "Create adjustment transaction?",
   "creditCardNotFound": "Credit card not found.",
   "creditCardBillNotFound": "Credit card bill not found.",
+  "currentMonthPartial": "Current month (partial)",
+  "currentNetWorth": "Current net worth",
   "date": "Date",
   "delete": "Delete",
   "deleteAccount": "Delete account",
@@ -110,6 +115,8 @@
   "emailInUse": "Email already in use.",
   "emailNotVerified": "Email not verified.",
   "errorStartDateAfterEndDate": "The start date cannot be after the end date.",
+  "evolution": "Evolution",
+  "expandChart": "Expand chart",
   "expense": "Expense",
   "expenses": "Expenses",
   "failedToAuthenticate": "Failed to authenticate.",
@@ -125,6 +132,7 @@
   "greaterThan": "The value must be greater than",
   "greaterThanZero": "The value must be greater than zero.",
   "hidePassword": "Hide password",
+  "history": "History",
   "home": "Home",
   "icon": "Icon",
   "income": "Income",
@@ -134,6 +142,8 @@
   "incorrectPassword": "Incorrect password.",
   "initialAccountBalance": "Initial account balance",
   "initialAmount": "Initial amount",
+  "insufficientDataToProject": "Not enough data to project yet. Keep recording for at least 3 full months.",
+  "inThePeriod": "in the period",
   "introduction1Title": "Manage your finances in one place",
   "introduction1subtitle": "Track your expenses and income, and have an overview of your finances.",
   "introduction2Title": "Simplify your transactions",
@@ -153,17 +163,31 @@
   "loginWithGoogle": "Login with Google",
   "markAsPaid": "Mark as paid",
   "markAsReceived": "Mark as received",
+  "medianLastMonths": "Median of the last {months} months: {amount}/month.",
   "menu": "Menu",
+  "monthByMonth": "Month by month",
+  "monthlyAverage": "Monthly average",
   "moreDetails": "More details",
   "moreOptions": "More options",
   "monthlyBalanceCumulative": "Monthly balance cumulative",
   "monthlyBalance": "Monthly balance",
   "monthlyExpense": "Monthly expense",
   "monthlyIncome": "Monthly income",
+  "netWorthEndOfMonth": "Net worth at month end",
+  "netWorthEvolution": "Net worth evolution",
   "newCategory": "New category",
   "newAccount": "New account",
   "newCreditCard": "New credit card",
   "next": "Next",
+  "nMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@nMonths": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
   "noAccountsRegistered": "No accounts registered.",
   "noCategoryRegistered": "No category registered.",
   "noCreditCardRegistered": "No credit card registered.",
@@ -180,6 +204,15 @@
   "notPossibleToPayBill": "It is not possible to pay the bill.",
   "nSelected": "{count, plural, other{{count} selected}}",
   "@nSelected": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "nYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@nYears": {
     "placeholders": {
       "count": {
         "type": "num",
@@ -204,6 +237,9 @@
   "period": "Period",
   "prepay": "Prepay",
   "previous": "Previous",
+  "projection": "Projection",
+  "projectionAtCurrentPace": "At the current pace, you will have {amount} in {date}.",
+  "projectionInMonths": "Projection in {months} months",
   "readjustBalance": "Readjust balance",
   "readjustmentTransaction": "Readjustment transaction",
   "receivable": "Receivable",
@@ -222,6 +258,7 @@
   "resultNotFound": "No results were found.",
   "requiredField": "Required field.",
   "save": "Save",
+  "scenarios": "Scenarios",
   "search": "Search",
   "seconds": "{count, plural, =1{1 second} other{{count} seconds}}",
   "@nSeconds": {
@@ -299,5 +336,6 @@
   "value": "Value",
   "viewAll": "View all",
   "wallet": "Wallet",
+  "worstMonth": "Worst month",
   "yesterday": "Yesterday"
 }

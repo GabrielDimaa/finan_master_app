@@ -366,7 +366,7 @@ class _BillState extends State<_Bill> with ThemeContext {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(bill.billClosingDate.formatMMMM().capitalizeFirstLetter()),
+                          Text(bill.billClosingDate.MMMM().capitalizeFirstLetter()),
                           Text(bill.totalSpent.money, style: textTheme.titleMedium),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
