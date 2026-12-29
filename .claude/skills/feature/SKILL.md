@@ -43,7 +43,7 @@ Se a mudança não afeta a interface, diga isso em uma linha e siga. Se houver d
 
 Quando precisar:
 
-- Apresente um mockup na conversa. Use o Figma só se o usuário pedir.
+- Crie as telas sempre no Figma e envie o link. Se ele não estiver disponível, avise e pergunte antes de usar outro meio.
 - Parta do que já existe: componentes em `lib/shared/presentation/ui/components`, tema em `lib/shared/presentation/ui/app.dart` e telas parecidas da mesma feature.
 - Mostre os estados que se aplicam (vazio, carregando, erro) e considere os temas claro e escuro.
 - Ajuste até o usuário aprovar.

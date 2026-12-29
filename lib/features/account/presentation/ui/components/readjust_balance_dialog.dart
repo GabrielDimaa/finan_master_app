@@ -4,17 +4,13 @@ import 'package:finan_master_app/features/account/domain/enums/adjustment_option
 import 'package:finan_master_app/features/account/presentation/ui/components/confirm_readjust_balance_dialog.dart';
 import 'package:finan_master_app/features/account/presentation/view_models/readjust_balance_view_model.dart';
 import 'package:finan_master_app/shared/extensions/double_extension.dart';
-import 'package:finan_master_app/shared/extensions/string_extension.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';
-import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/dialog/error_dialog.dart';
-import 'package:finan_master_app/shared/presentation/ui/components/form/mask/mask_input_formatter.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/form/amount_form_field.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_required_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 class ReadjustBalance extends StatefulWidget {
   final AccountEntity account;
@@ -85,15 +81,13 @@ class _ReadjustBalanceState extends State<ReadjustBalance> with ThemeContext {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Spacing.y(2),
-                      TextFormField(
-                        initialValue: viewModel.account.transactionsAmount.moneyWithoutSymbol,
-                        decoration: InputDecoration(label: Text(strings.accountBalance), prefixText: NumberFormat.simpleCurrency(locale: R.locale.toString()).currencySymbol),
+                      AmountFormField(
+                        initialValue: viewModel.account.transactionsAmount,
+                        label: strings.accountBalance,
                         validator: InputRequiredValidator().validate,
                         enabled: !viewModel.readjustBalance.running,
-                        keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.done,
-                        onSaved: (String? value) => readjustmentValue = (value ?? '').moneyToDouble(),
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly, MaskInputFormatter.currency()],
+                        onSaved: (double value) => readjustmentValue = value,
                       ),
                       const Spacing.y(),
                       Row(

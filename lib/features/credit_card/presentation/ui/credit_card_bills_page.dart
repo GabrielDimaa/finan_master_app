@@ -5,7 +5,7 @@ import 'package:finan_master_app/features/credit_card/domain/enums/bill_status_e
 import 'package:finan_master_app/features/credit_card/presentation/ui/components/credit_card_simple_widget.dart';
 import 'package:finan_master_app/features/credit_card/presentation/ui/credit_card_bill_details_page.dart';
 import 'package:finan_master_app/features/credit_card/presentation/view_models/credit_card_bills_view_model.dart';
-import 'package:finan_master_app/features/reports/presentation/enums/date_period_enum.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/filters/enums/date_period_enum.dart';
 import 'package:finan_master_app/shared/classes/form_result_navigation.dart';
 import 'package:finan_master_app/shared/extensions/date_time_extension.dart';
 import 'package:finan_master_app/shared/extensions/double_extension.dart';

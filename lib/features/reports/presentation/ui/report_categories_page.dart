@@ -1,5 +1,5 @@
 import 'package:finan_master_app/di/dependency_injection.dart';
-import 'package:finan_master_app/features/reports/presentation/enums/date_period_enum.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/filters/enums/date_period_enum.dart';
 import 'package:finan_master_app/features/reports/presentation/ui/components/report_categories_chart.dart';
 import 'package:finan_master_app/features/reports/presentation/view_models/report_categories_view_model.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';

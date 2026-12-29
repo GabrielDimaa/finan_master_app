@@ -130,6 +130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brands => 'Brands';
 
   @override
+  String get calculator => 'Calculator';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -370,6 +373,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailNotVerified => 'Email not verified.';
+
+  @override
+  String get erase => 'Erase';
 
   @override
   String get errorStartDateAfterEndDate =>

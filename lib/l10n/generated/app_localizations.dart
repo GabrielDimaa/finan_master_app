@@ -326,6 +326,12 @@ abstract class AppLocalizations {
   /// **'Brands'**
   String get brands;
 
+  /// No description provided for @calculator.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculator'**
+  String get calculator;
+
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -787,6 +793,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email not verified.'**
   String get emailNotVerified;
+
+  /// No description provided for @erase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get erase;
 
   /// No description provided for @errorStartDateAfterEndDate.
   ///
