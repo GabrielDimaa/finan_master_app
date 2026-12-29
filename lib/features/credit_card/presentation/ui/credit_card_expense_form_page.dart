@@ -15,10 +15,9 @@ import 'package:finan_master_app/shared/extensions/double_extension.dart';
 import 'package:finan_master_app/shared/extensions/int_extension.dart';
 import 'package:finan_master_app/shared/extensions/string_extension.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';
-import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/dialog/date_picker.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/dialog/error_dialog.dart';
-import 'package:finan_master_app/shared/presentation/ui/components/form/mask/mask_input_formatter.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/form/amount_form_field.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_greater_than_value_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_required_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_validators.dart';
@@ -27,9 +26,7 @@ import 'package:finan_master_app/shared/presentation/ui/components/sliver/sliver
 import 'package:finan_master_app/shared/presentation/ui/components/sliver/sliver_scaffold.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 class CreditCardExpenseFormPage extends StatefulWidget {
   final CreditCardTransactionEntity? creditCardExpense;
@@ -103,18 +100,13 @@ class _CreditCardExpenseFormPageState extends State<CreditCardExpenseFormPage> w
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Column(
                         children: [
-                          TextFormField(
+                          AmountFormField(
                             controller: amountController,
-                            decoration: InputDecoration(
-                              label: Text(strings.amount),
-                              prefixText: NumberFormat.simpleCurrency(locale: R.locale.toString()).currencySymbol,
-                            ),
+                            label: strings.amount,
                             validator: InputValidators([InputRequiredValidator(), InputGreaterThanValueValidator(0)]).validate,
-                            keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.next,
                             enabled: !viewModel.isLoading,
-                            onSaved: (String? value) => viewModel.creditCardExpense.amount = (value ?? '').moneyToDouble(),
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly, MaskInputFormatter.currency()],
+                            onSaved: (double value) => viewModel.creditCardExpense.amount = value,
                           ),
                           const Spacing.y(),
                           LayoutBuilder(

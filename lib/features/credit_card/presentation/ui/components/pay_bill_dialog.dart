@@ -4,9 +4,8 @@ import 'package:finan_master_app/features/credit_card/presentation/view_models/p
 import 'package:finan_master_app/shared/extensions/double_extension.dart';
 import 'package:finan_master_app/shared/extensions/string_extension.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';
-import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/dialog/error_dialog.dart';
-import 'package:finan_master_app/shared/presentation/ui/components/form/mask/mask_input_formatter.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/form/amount_form_field.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_greater_than_value_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_required_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_validators.dart';
@@ -14,9 +13,7 @@ import 'package:finan_master_app/shared/presentation/ui/components/linear_progre
 import 'package:finan_master_app/shared/presentation/ui/components/spacing.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 class PayBillDialog extends StatefulWidget {
   final CreditCardBillEntity bill;
@@ -48,7 +45,7 @@ class _PayBillDialogState extends State<PayBillDialog> with ThemeContext {
     textController.text = 0.0.moneyWithoutSymbol;
 
     textController.addListener(() {
-      viewModel.setPayValue(textController.text.moneyToDouble());
+      viewModel.setPayValue(textController.text.moneyToDouble() ?? 0);
     });
   }
 
@@ -108,16 +105,14 @@ class _PayBillDialogState extends State<PayBillDialog> with ThemeContext {
                 ListenableBuilder(
                   listenable: viewModel.save,
                   builder: (_, __) {
-                    return TextFormField(
+                    return AmountFormField(
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       autofocus: true,
-                      decoration: InputDecoration(label: Text(strings.value), prefixText: NumberFormat.simpleCurrency(locale: R.locale.toString()).currencySymbol),
+                      label: strings.value,
                       controller: textController,
                       validator: InputValidators([InputRequiredValidator(), InputGreaterThanValueValidator(0)]).validate,
                       enabled: !viewModel.save.running,
-                      keyboardType: TextInputType.number,
                       textInputAction: TextInputAction.done,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, MaskInputFormatter.currency()],
                     );
                   },
                 ),

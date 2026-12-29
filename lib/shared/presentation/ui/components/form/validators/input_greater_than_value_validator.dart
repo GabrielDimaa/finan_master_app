@@ -1,4 +1,5 @@
 import 'package:finan_master_app/shared/extensions/double_extension.dart';
+import 'package:finan_master_app/shared/extensions/string_extension.dart';
 import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/i_input_validator.dart';
 
@@ -9,7 +10,7 @@ class InputGreaterThanValueValidator implements IInputValidator {
 
   @override
   String? validate(String? value) {
-    final double? valueNum = double.tryParse(value?.replaceAll('.', '').replaceAll(',', '.') ?? '');
+    final double? valueNum = value?.moneyToDouble();
 
     if (valueNum == null) return R.strings.invalidValue;
 

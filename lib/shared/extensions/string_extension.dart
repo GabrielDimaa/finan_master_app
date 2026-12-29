@@ -1,7 +1,10 @@
+import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
+import 'package:intl/intl.dart';
+
 extension StringExtension on String {
   int? toColor() => int.tryParse("0xFF$this");
 
-  double moneyToDouble() => double.tryParse(replaceAll('.', '').replaceAll(',', '.')) ?? 0.0;
+  double? moneyToDouble() => NumberFormat.decimalPattern(R.locale.toString()).tryParse(this)?.toDouble();
 
   String capitalizeFirstLetter() {
     if (isEmpty) return this;

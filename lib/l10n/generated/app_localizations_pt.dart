@@ -130,6 +130,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get brands => 'Bandeiras';
 
   @override
+  String get calculator => 'Calculadora';
+
+  @override
   String get cancel => 'Cancelar';
 
   @override
@@ -371,6 +374,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get emailNotVerified => 'Email não verificado.';
+
+  @override
+  String get erase => 'Apagar';
 
   @override
   String get errorStartDateAfterEndDate =>

@@ -8,7 +8,7 @@ extension DoubleExtension on double {
 
   String get money => NumberFormat.currency(symbol: _numberFormat.currencySymbol, locale: _numberFormat.locale, decimalDigits: _numberFormat.decimalDigits).format(this).trim();
 
-  String get moneyWithoutSymbol => NumberFormat.currency(name: '', locale: _numberFormat.locale, decimalDigits: _numberFormat.decimalDigits).format(this).trim();
+  String get moneyWithoutSymbol => NumberFormat.currency(name: '', locale: _numberFormat.locale, decimalDigits: _numberFormat.decimalDigits, customPattern: '#,##0.00').format(this);
 
   String get formatted => NumberFormat.decimalPattern(R.locale.toString()).format(this);
 

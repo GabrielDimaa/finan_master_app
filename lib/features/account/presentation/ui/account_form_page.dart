@@ -4,21 +4,16 @@ import 'package:finan_master_app/features/account/domain/enums/financial_institu
 import 'package:finan_master_app/features/account/presentation/ui/components/financial_institutions.dart';
 import 'package:finan_master_app/features/account/presentation/view_models/account_form_view_model.dart';
 import 'package:finan_master_app/shared/classes/form_result_navigation.dart';
-import 'package:finan_master_app/shared/extensions/double_extension.dart';
-import 'package:finan_master_app/shared/extensions/string_extension.dart';
 import 'package:finan_master_app/shared/presentation/mixins/theme_context.dart';
-import 'package:finan_master_app/shared/presentation/ui/app_locale.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/dialog/error_dialog.dart';
-import 'package:finan_master_app/shared/presentation/ui/components/form/mask/mask_input_formatter.dart';
+import 'package:finan_master_app/shared/presentation/ui/components/form/amount_form_field.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/form/validators/input_required_validator.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/group_tile.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/sliver/sliver_app_bar_medium.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/sliver/sliver_scaffold.dart';
 import 'package:finan_master_app/shared/presentation/ui/components/spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 class AccountFormPage extends StatefulWidget {
   static const route = 'account-form';
@@ -74,18 +69,13 @@ class _AccountFormPageState extends State<AccountFormPage> with ThemeContext {
                 const Spacing.y(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: TextFormField(
-                    initialValue: viewModel.account.initialAmount.moneyWithoutSymbol,
-                    decoration: InputDecoration(
-                      label: Text(strings.initialAmount),
-                      prefixText: NumberFormat.simpleCurrency(locale: R.locale.toString()).currencySymbol,
-                    ),
+                  child: AmountFormField(
+                    initialValue: viewModel.account.initialAmount,
+                    label: strings.initialAmount,
                     validator: InputRequiredValidator().validate,
-                    keyboardType: TextInputType.number,
                     textInputAction: TextInputAction.next,
                     enabled: !running && viewModel.account.isNew,
-                    onSaved: (String? value) => viewModel.account.initialAmount = (value ?? '').moneyToDouble(),
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, MaskInputFormatter.currency()],
+                    onSaved: (double value) => viewModel.account.initialAmount = value,
                   ),
                 ),
                 const Spacing.y(),
